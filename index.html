@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Base Apparel Coming Soon Page</title>
+
+  <!-- Tailwind CSS CDN: 빠르게 스타일링을 할 수 있는 도구 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Josefin Sans 폰트 불러오기 (300, 400, 600 굵기) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 기본 마진/패딩 제거 및 overflow 제어 */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* 전체 페이지에 Josefin Sans 폰트 적용 */
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    /* 
+      배경 그라디언트: 은은한 핑크빛 그라데이션 
+      비유: 아침 하늘의 부드러운 색 변화 
+    */
+    .bg-gradient-page {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF4F4 100%);
+    }
+
+    /* 모바일에서 이미지를 화면 끝까지 펼치기 */
+    @media (max-width: 1023px) {
+      .full-bleed {
+        width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
+      }
+    }
+
+    /* 
+      데스크톱 배경 패턴: bg-pattern-desktop.svg 
+      비유: 벽에 붙이는 고급스러운 벽지 패턴
+      - 데스크톱에서만 보임 (1024px 이상)
+      - 콘텐츠 뒤에 배치되어 방해하지 않음
+    */
+    .desktop-bg-pattern {
+      position: relative;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-bg-pattern::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('./images/bg-pattern-desktop.svg');
+        background-repeat: no-repeat;
+        background-position: top left;
+        background-size: cover;
+        /* 콘텐츠보다 뒤에 배치 (z-index가 낮음) */
+        z-index: 0;
+        /* 배경이 마우스 이벤트를 차단하지 않도록 */
+        pointer-events: none;
+      }
+
+      /* 콘텐츠를 패턴 위로 올리기 */
+      .desktop-bg-pattern>* {
+        position: relative;
+        z-index: 1;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-page">
+
+  <!-- 
+    전체 컨테이너: 
+    - 모바일 (375px): 헤더 → 이미지 → 콘텐츠
+    - 태블릿 (768px): 헤더 → 이미지 → 콘텐츠 순서
+    - 데스크톱 (1440px): 좌우 배치 (콘텐츠 | 이미지)
+    비유: 
+      모바일 = 좁은 복도 (위에서 아래로)
+      태블릿 = 넓은 복도 (헤더 - 이미지 - 콘텐츠 순)
+      데스크톱 = 큰 방 (좌우로 공간 나누기)
+  -->
+  <div class="min-h-screen">
+
+    <!-- 
+      헤더: 로고가 들어갈 영역 
+      - 모바일: 위 32px, 왼쪽 32px, 아래 32px
+      - 태블릿: 위 32px, 왼쪽 80px, 아래 32px
+      - 데스크톱: 콘텐츠 영역 내부로 이동
+    -->
+    <header class="pt-[32px] pl-[32px] pb-[32px] md:pt-[32px] md:pl-[80px] md:pb-[32px] lg:hidden">
+      <img src="./images/logo.svg" alt="Base Apparel 로고" class="h-6 md:w-[100.78px] md:h-[19.94px]">
+    </header>
+
+    <!-- ========================================
+         히어로 이미지 영역 (모델 사진)
+         비유: 집의 큰 창문 - 밖을 보여주는 역할
+         순서: 모바일(헤더 다음), 태블릿(헤더 다음), 데스크톱(오른쪽)
+         모바일/태블릿: hero-mobile.jpg
+         full-bleed: 화면 끝에서 끝까지 가득 채움
+         모바일: 아래 64px 마진
+    ========================================= -->
+    <div class="lg:hidden full-bleed mb-16 md:mb-0">
+      <picture>
+        <img src="./images/hero-mobile.jpg" alt="Base Apparel 패션 모델"
+          class="w-full h-64 object-cover md:h-auto md:max-h-[400px] md:object-cover">
+      </picture>
+    </div>
+
+    <!-- 데스크톱: 2컬럼 그리드, 모바일/태블릿: 세로 배치 -->
+    <div class="lg:grid lg:grid-cols-2 lg:gap-[220px] lg:min-h-screen">
+
+      <!-- ========================================
+           콘텐츠 영역: (데스크톱 헤더 포함) + 제목 + 설명 + 이메일 폼
+           비유: 집의 거실 - 손님을 맞이하는 메인 공간
+           데스크톱에서는 배경 패턴이 추가됨 (벽지 효과)
+      ========================================= -->
+      <div class="flex flex-col lg:order-1 desktop-bg-pattern">
+
+        <!-- 데스크톱 전용 헤더 -->
+        <header class="hidden lg:block lg:pt-[80px] lg:pl-[165px]">
+          <img src="./images/logo.svg" alt="Base Apparel 로고" class="lg:w-[157.49px] lg:h-[31.5px]">
+        </header>
+
+        <!-- 
+        메인 콘텐츠: 제목, 설명, 이메일 입력 폼 
+        - 모바일: 왼쪽 32px, 아래 64px
+        - 태블릿: 패딩 없음
+        - 데스크톱: 왼쪽 165px만, 오른쪽/아래 없음
+      -->
+        <main class="flex-grow flex items-center p-0 md:p-0 md:mt-16 lg:pl-[165px] lg:m-0 pb-0 md:pb-0 lg:pb-0">
+          <div class="w-[311.5px] mx-auto max-w-[445px] md:w-[445px] lg:mx-0 lg:w-[445px] lg:h-[414px]">
+
+            <!-- 
+            제목 섹션 
+            - 모바일: text-5xl (48px)
+            - 태블릿: text-6xl (60px), 중앙 정렬
+            - 데스크톱: 64px, 왼쪽 정렬, 자간 17.5px
+          -->
+            <section class="mb-8 text-center md:mb-8 md:text-center lg:text-left lg:mb-8">
+              <h1
+                class="text-[40px] text-center md:text-[64px] lg:text-[64px] uppercase tracking-[10px] md:tracking-[17.5px] lg:tracking-[17.5px] mb-4 md:mb-4 md:text-center lg:text-left">
+                <!-- "WE'RE" 부분: 얇은 글씨 (Light 300) -->
+                <span class="block font-light text-[#CE989B] mb-0 leading-[100%]">
+                  We're
+                </span>
+                <!-- "COMING SOON" 부분: 굵은 글씨 (SemiBold 600) -->
+                <span class="block font-semibold text-[#423A3A] leading-[1.1]">
+                  Coming Soon
+                </span>
+              </h1>
+
+              <!-- 
+              설명 문구 
+              - 모바일: text-sm (14px)
+              - 태블릿: text-base (16px), 중앙 정렬, 더 넓은 line-height
+              - 데스크톱: text-base, 왼쪽 정렬
+            -->
+              <p class="text-sm md:text-base text-[#CE989B] leading-7 md:leading-8">
+                Hello fellow shoppers! We're currently building our new fashion store.
+                Add your email below to stay up-to-date with announcements and our launch deals.
+              </p>
+            </section>
+
+            <!-- 이메일 입력 폼 -->
+            <section class="mb-[92.06px] md:mb-[62.06px] lg:mb-0">
+              <form class="relative" id="emailForm" novalidate>
+
+                <!-- 
+                이메일 입력 필드 
+                - 모바일: 높이 48px
+                - 태블릿: 높이 56px
+                - 데스크톱: 높이 56px
+                
+                접근성 속성:
+                - id="emailInput": 자바스크립트 참조용
+                - aria-label: 스크린 리더가 읽어줄 레이블
+                - aria-invalid="false": 초기 상태는 정상 (JS에서 동적 변경)
+                - aria-required="true": 필수 입력 필드임을 명시
+              -->
+                <input type="email" id="emailInput" name="email" placeholder="Email Address" class="w-full px-6 md:px-8 pr-24 md:pr-[116px] lg:pr-[116px]
+                         h-[48px] md:h-[56px]
+                         rounded-full border border-[#CE989B] bg-transparent
+                         focus:outline-none focus:border-[#F96464] 
+                         placeholder:text-[#CE989B] placeholder:opacity-50
+                         text-base md:text-base" required aria-label="이메일 주소 입력" aria-invalid="false"
+                  aria-required="true" autocomplete="email">
+
+                <!-- 
+                  에러 아이콘 
+                  - aria-hidden="true": 초기에는 스크린 리더에서 숨김 (JS에서 동적 변경)
+                  - alt 속성 제거: 장식용 아이콘이므로 불필요
+                -->
+                <img src="./images/icon-error.svg" alt=""
+                  class="absolute right-20 md:right-[108px] lg:right-[108px] top-1/2 -translate-y-1/2 hidden w-5 h-5 md:w-6 md:h-6"
+                  id="errorIcon" aria-hidden="true">
+
+                <!-- 
+                제출 버튼: 화살표 아이콘 
+                - 모바일: 64x48px
+                - 태블릿: 100x56px
+                - 데스크톱: 100x56px
+                - aria-label: 버튼 용도 명확히 설명
+              -->
+                <button type="submit" class="absolute right-0 top-0 w-16 md:w-[100px] h-[48px] md:h-[56px]
+                         bg-gradient-to-r from-[#F8BFBF] to-[#EE8B8B] 
+                         rounded-full 
+                         shadow-[4px_4px_15px_rgba(238,139,139,0.4)]
+                         hover:shadow-[6px_6px_30px_rgba(238,139,139,0.6)] hover:from-[#F8AAAA] hover:to-[#EE7777]
+                         transition-all duration-300
+                         flex items-center justify-center
+                         focus:outline-none focus:ring-2 focus:ring-[#F96464] focus:ring-offset-2"
+                  aria-label="이메일 구독 신청">
+                  <img src="./images/icon-arrow.svg" alt="" class="w-3 md:w-4" aria-hidden="true">
+                </button>
+              </form>
+
+              <!-- 
+                에러 메시지 
+                - role="alert": 실시간 알림 영역 (에러 발생 시 스크린 리더가 즉시 읽음)
+                - aria-live는 JS에서 동적 제어
+              -->
+              <p class="text-[#F96464] text-xs md:text-sm mt-2 ml-6 md:ml-8 hidden" id="errorMessage" role="alert"
+                aria-live="off">
+                Please provide a valid email
+              </p>
+            </section>
+
+          </div>
+        </main>
+
+      </div>
+
+      <!-- ========================================
+         히어로 이미지 영역 (데스크톱 전용)
+         비유: 집의 큰 창문 - 밖을 보여주는 역할
+    ========================================= -->
+      <div class="hidden lg:block lg:order-2">
+        <picture>
+          <!-- 데스크톱: hero-desktop.jpg -->
+          <img src="./images/hero-desktop.jpg" alt="Base Apparel 패션 모델" class="w-full h-screen object-cover">
+        </picture>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 
+    이메일 유효성 검사 스크립트 (외부 파일)
+    비유: 우편함에 들어온 편지의 주소가 올바른지 확인하는 우체부
+  -->
+  <script src="./script.js"></script>
+
+</body>
+
+</html>
