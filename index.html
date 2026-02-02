@@ -89,7 +89,8 @@
 <body class="min-h-screen bg-gradient-page">
 
   <!-- 
-    전체 컨테이너: 
+    메인 컨테이너 (시멘틱 태그 사용)
+    - 페이지의 주요 콘텐츠를 담는 Landmark
     - 모바일 (375px): 헤더 → 이미지 → 콘텐츠
     - 태블릿 (768px): 헤더 → 이미지 → 콘텐츠 순서
     - 데스크톱 (1440px): 좌우 배치 (콘텐츠 | 이미지)
@@ -98,7 +99,7 @@
       태블릿 = 넓은 복도 (헤더 - 이미지 - 콘텐츠 순)
       데스크톱 = 큰 방 (좌우로 공간 나누기)
   -->
-  <div class="min-h-screen">
+  <main class="min-h-screen">
 
     <!-- 
       헤더: 로고가 들어갈 영역 
@@ -118,12 +119,12 @@
          full-bleed: 화면 끝에서 끝까지 가득 채움
          모바일: 아래 64px 마진
     ========================================= -->
-    <div class="lg:hidden full-bleed mb-16 md:mb-0">
+    <figure class="lg:hidden full-bleed mb-16 md:mb-0">
       <picture>
         <img src="./images/hero-mobile.jpg" alt="Base Apparel 패션 모델"
           class="w-full h-64 object-cover md:h-auto md:max-h-[400px] md:object-cover">
       </picture>
-    </div>
+    </figure>
 
     <!-- 데스크톱: 2컬럼 그리드, 모바일/태블릿: 세로 배치 -->
     <div class="lg:grid lg:grid-cols-2 lg:gap-[220px] lg:min-h-screen">
@@ -133,7 +134,7 @@
            비유: 집의 거실 - 손님을 맞이하는 메인 공간
            데스크톱에서는 배경 패턴이 추가됨 (벽지 효과)
       ========================================= -->
-      <div class="flex flex-col lg:order-1 desktop-bg-pattern">
+      <section class="flex flex-col lg:order-1 desktop-bg-pattern">
 
         <!-- 데스크톱 전용 헤더 -->
         <header class="hidden lg:block lg:pt-[80px] lg:pl-[165px]">
@@ -141,12 +142,12 @@
         </header>
 
         <!-- 
-        메인 콘텐츠: 제목, 설명, 이메일 입력 폼 
+        콘텐츠 컨테이너: 제목, 설명, 이메일 입력 폼 
         - 모바일: 왼쪽 32px, 아래 64px
         - 태블릿: 패딩 없음
         - 데스크톱: 왼쪽 165px만, 오른쪽/아래 없음
       -->
-        <main class="flex-grow flex items-center p-0 md:p-0 md:mt-16 lg:pl-[165px] lg:m-0 pb-0 md:pb-0 lg:pb-0">
+        <div class="flex-grow flex items-center p-0 md:p-0 md:mt-16 lg:pl-[165px] lg:m-0 pb-0 md:pb-0 lg:pb-0">
           <div class="w-[311.5px] mx-auto max-w-[445px] md:w-[445px] lg:mx-0 lg:w-[445px] lg:h-[414px]">
 
             <!-- 
@@ -245,24 +246,24 @@
             </section>
 
           </div>
-        </main>
+        </div>
 
-      </div>
+      </section>
 
       <!-- ========================================
          히어로 이미지 영역 (데스크톱 전용)
          비유: 집의 큰 창문 - 밖을 보여주는 역할
     ========================================= -->
-      <div class="hidden lg:block lg:order-2">
+      <figure class="hidden lg:block lg:order-2">
         <picture>
           <!-- 데스크톱: hero-desktop.jpg -->
           <img src="./images/hero-desktop.jpg" alt="Base Apparel 패션 모델" class="w-full h-screen object-cover">
         </picture>
-      </div>
+      </figure>
 
     </div>
 
-  </div>
+  </main>
 
   <!-- 
     이메일 유효성 검사 스크립트 (외부 파일)
